@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Jeu de Devinette - JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête du jeu -->
+        <header class="header">
+            <h1>🎯 Jeu de Devinette</h1>
+            <p class="subtitle">Devine le nombre mystère entre 1 et 100 !</p>
+        </header>
+
+        <!-- Section des statistiques -->
+        <div class="stats-panel">
+            <div class="stat">
+                <span class="stat-label">Parties jouées:</span>
+                <span id="games-played" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Meilleur score:</span>
+                <span id="best-score" class="stat-value">-</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Tentatives:</span>
+                <span id="current-attempts" class="stat-value">0</span>
+            </div>
+        </div>
+
+        <!-- Zone de jeu principale -->
+        <main class="game-area">
+            <!-- Message d'information -->
+            <div id="message" class="message">
+                💡 Entrez un nombre entre 1 et 100
+            </div>
+
+            <!-- Indicateur de progression -->
+            <div class="range-indicator">
+                <span>1</span>
+                <div class="range-bar">
+                    <div id="range-progress" class="range-progress"></div>
+                </div>
+                <span>100</span>
+            </div>
+
+            <!-- Zone de saisie -->
+            <div class="input-section">
+                <input 
+                    type="number" 
+                    id="guess-input" 
+                    class="guess-input" 
+                    placeholder="Entrez votre nombre..."
+                    min="1" 
+                    max="100"
+                >
+                <button id="guess-btn" class="btn btn-primary">
+                    🎯 Deviner
+                </button>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="action-buttons">
+                <button id="hint-btn" class="btn btn-secondary">
+                    💡 Indice
+                </button>
+                <button id="restart-btn" class="btn btn-secondary">
+                    🔄 Recommencer
+                </button>
+                <button id="reset-btn" class="btn btn-warning">
+                    🗑️ Reset Score
+                </button>
+            </div>
+
+            <!-- Historique des tentatives -->
+            <div class="attempts-history">
+                <h3>📋 Historique des tentatives</h3>
+                <div id="attempts-list" class="attempts-list">
+                    <!-- Les tentatives apparaîtront ici -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Section d'aide -->
+        <div class="help-section">
+            <details>
+                <summary>❓ Comment jouer ?</summary>
+                <div class="help-content">
+                    <p>🎯 <strong>Objectif:</strong> Trouver le nombre mystère entre 1 et 100.</p>
+                    <p>💡 <strong>Indices:</strong> Le jeu vous dira si votre proposition est trop haute ou trop basse.</p>
+                    <p>🏆 <strong>Score:</strong> Moins vous utilisez de tentatives, meilleur est votre score !</p>
+                    <p>🔥 <strong>Astuce:</strong> Utilisez la méthode de dichotomie pour trouver plus rapidement !</p>
+                </div>
+            </details>
+        </div>
+
+        <!-- Pied de page -->
+        <footer class="footer">
+            <p>Développé avec ❤️ en JavaScript Vanilla - Projet Débutant</p>
+        </footer>
+    </div>
+
+    <!-- Modal de victoire -->
+    <div id="win-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>🎉 Félicitations !</h2>
+            <div id="win-message" class="win-message"></div>
+            <div class="modal-actions">
+                <button id="play-again-btn" class="btn btn-primary">🔄 Rejouer</button>
+                <button id="share-btn" class="btn btn-secondary">📤 Partager</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="modules/utils.js"></script>
+    <script src="modules/game.js"></script>
+    <script src="modules/ui.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

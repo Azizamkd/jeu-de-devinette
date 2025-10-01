@@ -1,0 +1,23 @@
+{
+  "name": "jeu-devinette",
+  "version": "1.0.0",
+  "description": "Jeu de devinette en JavaScript vanilla pour débutants",
+  "main": "src/script.js",
+  "scripts": {
+    "start": "live-server src",
+    "dev": "live-server src --port=3000",
+    "build": "echo 'Build completed'"
+  },
+  "keywords": [
+    "javascript",
+    "game",
+    "beginner",
+    "vanilla-js",
+    "learning"
+  ],
+  "author": "Votre Nom",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
